@@ -11,6 +11,8 @@ import {
   type PadPoint,
 } from './trackpad';
 import {
+  type KeyboardLang,
+  getKeyLabel,
   getKeyboardLayout,
   resolveKeyByVk,
   type KeyboardLayoutId,
@@ -302,8 +304,9 @@ function getKeycapAtlas(
   keys: readonly KeySpec[],
   rotated180: boolean,
   white: boolean,
+  keyboardLang: KeyboardLang = 'en',
 ): KeyAtlasData {
-  const cacheKey = `${layoutId}|${rotated180 ? 1 : 0}|${white ? 1 : 0}`;
+  const cacheKey = `${layoutId}|${rotated180 ? 1 : 0}|${white ? 1 : 0}|${keyboardLang}`;
   const cached = keyAtlasCache.get(cacheKey);
   if (cached) return cached;
 
@@ -325,7 +328,7 @@ function getKeycapAtlas(
   for (const spec of keys) {
     const accent: 'base' | 'mod' | 'orange' =
       spec.accent === 'orange' ? 'orange' : spec.accent === 'mod' ? 'mod' : 'base';
-    const label = spec.id === 'space' ? '' : spec.id === 'esc' ? 'Esc' : spec.label;
+    const label = spec.id === 'space' ? '' : spec.id === 'esc' ? 'Esc' : getKeyLabel(spec, keyboardLang);
     const tk = layoutId === 'macbook' ? spec.id : `${label}|${accent}`;
     if (!seen.has(tk)) {
       seen.add(tk);
@@ -796,6 +799,7 @@ export class KeyboardAndMouse3D {
   private boardDisposables: Array<{ dispose(): void }> = [];
 
   private layoutId: KeyboardLayoutId = '65';
+  private keyboardLang: KeyboardLang = 'en';
   private orientation: KeyboardOrientation = 'cat';
   private whiteKeyboard = false;
   private readonly macSideColor = new THREE.Color();
@@ -1943,19 +1947,26 @@ export class KeyboardAndMouse3D {
     this.padDots.instanceMatrix.needsUpdate = true;
   }
 
-  public rebuildBoard(layoutId: KeyboardLayoutId, orientation: KeyboardOrientation, white = false): void {
+  public rebuildBoard(
+    layoutId: KeyboardLayoutId,
+    orientation: KeyboardOrientation,
+    white = false,
+    keyboardLang: KeyboardLang = 'en',
+  ): void {
     white = white && layoutId === 'macbook';
     // Skip redundant rebuild if nothing changed and meshes already exist
     if (
       this.sideInstanced &&
       this.layoutId === layoutId &&
       this.orientation === orientation &&
-      this.whiteKeyboard === white
+      this.whiteKeyboard === white &&
+      this.keyboardLang === keyboardLang
     ) {
       return;
     }
 
     this.whiteKeyboard = white;
+    this.keyboardLang = keyboardLang;
     const finish = macbookFinishes[white ? 'white' : 'black'];
     this.macSideColor.set(white ? finish.side : '#18191c');
     this.layoutId = layoutId;
@@ -2045,7 +2056,7 @@ export class KeyboardAndMouse3D {
 
     // Single Texture Atlas + 2 InstancedMeshes for ALL keycaps (2 draw calls total!)
     const keyCount = layout.keys.length;
-    const atlas = getKeycapAtlas(layoutId, layout.keys, isCatFacing, white);
+    const atlas = getKeycapAtlas(layoutId, layout.keys, isCatFacing, white, keyboardLang);
 
     const chiclet = mac ? makeChicletGeometry() : null;
     if (chiclet) this.boardDisposables.push(chiclet.side);
@@ -2102,7 +2113,7 @@ export class KeyboardAndMouse3D {
               : this.sideColorBase,
       );
 
-      const legendText = spec.id === 'space' ? '' : spec.id === 'esc' ? 'Esc' : spec.label;
+      const legendText = spec.id === 'space' ? '' : spec.id === 'esc' ? 'Esc' : getKeyLabel(spec, this.keyboardLang);
       const rect = atlas.rects.get(mac ? spec.id : `${legendText}|${accent}`) ?? [0, 0, 0.1, 0.1];
       uvRects[i * 4] = rect[0];
       uvRects[i * 4 + 1] = rect[1];

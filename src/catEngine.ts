@@ -4,7 +4,9 @@ import {
   normalizeKeyboardLayout,
   type KeySpec,
   type KeyboardLayoutId,
+  type KeyboardLang,
   formatBubbleForVk,
+  getKeyLabel,
   resolveKeyByVk,
 } from './keyboardLayout';
 import { macbookFinishes } from './macbookFinish';
@@ -326,6 +328,7 @@ export class KuroCatEngine {
     };
   }
   public keyboardLayout: KeyboardLayoutId = '65';
+  public keyboardLang: KeyboardLang = 'en';
   public keyboardOrientation: KeyboardOrientation = 'cat';
   public tailKeyMode: TailKeyMode = 'smart';
   private tailKeyIdSet = new Set<string>(DEFAULT_TAIL_KEY_IDS);
@@ -1837,8 +1840,14 @@ export class KuroCatEngine {
     }
   }
 
-  public setKeyboardConfig(layout: KeyboardLayoutId, orientation: KeyboardOrientation, white = false): void {
+  public setKeyboardConfig(
+    layout: KeyboardLayoutId,
+    orientation: KeyboardOrientation,
+    white = false,
+    keyboardLang: KeyboardLang = 'en',
+  ): void {
     this.whiteKeyboard = white && layout === 'macbook';
+    this.keyboardLang = keyboardLang;
     const nextLayout: KeyboardLayoutId = normalizeKeyboardLayout(layout);
     const nextOrientation: KeyboardOrientation = orientation === 'viewer' ? 'viewer' : 'cat';
     const layoutChanged = this.keyboardLayout !== nextLayout;
@@ -3058,7 +3067,7 @@ export class KuroCatEngine {
       const pt = dafeiyuUseTail ? this.getTailTargetPoint(spec) : rawKeyPt;
       this.dafeiyu.onKeyDown(vk, pt, dafeiyuLayout, repeat, dafeiyuUseTail);
       if (this.showKeyBubbles) {
-        const label = formatBubbleForVk(vk, spec);
+        const label = formatBubbleForVk(vk, spec, this.keyboardLang);
         if (label) {
           this.spawnBubble(label, spec.id === 'space', pt.x, now);
         }
@@ -3114,7 +3123,7 @@ export class KuroCatEngine {
       }
 
       if (this.showKeyBubbles) {
-        const label = formatBubbleForVk(vk, spec);
+        const label = formatBubbleForVk(vk, spec, this.keyboardLang);
         if (label) {
           this.spawnBubble(label, spec.id === 'space', clampedTailPt.x, now);
         }
@@ -3203,7 +3212,7 @@ export class KuroCatEngine {
     }
 
     if (this.showKeyBubbles) {
-      const label = formatBubbleForVk(vk, spec);
+      const label = formatBubbleForVk(vk, spec, this.keyboardLang);
       if (label) {
         this.spawnBubble(label, spec.id === 'space', targetPoint.x, now);
       }
@@ -7599,7 +7608,7 @@ export class KuroCatEngine {
         return;
       }
 
-      const legend = key.id === 'space' ? (isTailSelected ? '␣' : '') : key.id === 'esc' ? 'Esc' : key.label;
+      const legend = key.id === 'space' ? (isTailSelected ? '␣' : '') : key.id === 'esc' ? 'Esc' : getKeyLabel(key, this.keyboardLang);
       if (legend) {
         const isWideWord = legend.length >= 3;
         const fontSize = isDenseLayout

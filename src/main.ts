@@ -33,6 +33,7 @@ import {
   resolveKeyByVk,
   type KeyboardLayoutDef,
   type KeyboardLayoutId,
+  type KeyboardLang,
   type KeySpec,
 } from './keyboardLayout';
 import type { CollarColorId, KuroCatEngine3D } from './catEngine3d';
@@ -76,6 +77,7 @@ interface AppSettings {
   mcpEnabled: boolean;
   mcpPort: number;
   keyboardLayout: KeyboardLayoutId;
+  keyboardLang?: KeyboardLang;
   trackpadEnabled?: boolean;
   whiteKeyboard?: boolean;
   keyboardOrientation: KeyboardOrientation;
@@ -204,6 +206,7 @@ let settings: AppSettings = {
   mcpEnabled: true,
   mcpPort: 27420,
   keyboardLayout: isMacPlatform() ? 'macbook' : '65',
+  keyboardLang: 'en',
   trackpadEnabled: false,
   whiteKeyboard: false,
   keyboardOrientation: 'cat',
@@ -1014,6 +1017,7 @@ function syncEngine3DState(): void {
   if (!engine3d) return;
   const activeCat = catList.find((c) => c.id === settings.catBreed) ?? catList[0];
   const kbLayout: KeyboardLayoutId = normalizeKeyboardLayout(settings.keyboardLayout);
+  const kbLang: KeyboardLang = settings.keyboardLang === 'th' ? 'th' : 'en';
   const kbOrient: KeyboardOrientation = settings.keyboardOrientation === 'viewer' ? 'viewer' : 'cat';
   const tailMode: TailKeyMode =
     settings.tailKeyMode === 'custom' ||
@@ -1052,7 +1056,7 @@ function syncEngine3DState(): void {
   if (!settings.trackpadEnabled) lastPadPoints = [];
   engine3d.setTrackpad(settings.trackpadEnabled === true);
   engine3d.onTrackpad(lastPadPoints);
-  engine3d.setKeyboardConfig(kbLayout, kbOrient, settings.whiteKeyboard === true);
+  engine3d.setKeyboardConfig(kbLayout, kbOrient, settings.whiteKeyboard === true, kbLang);
   engine3d.setTailKeyConfig(tailMode, tailIds);
   engine3d.setPrivacyMode(privacyActive);
   engine3d.setEyeGazeMode(settings.eyeGazeMode === 'window' ? 'window' : 'screen');
@@ -1067,6 +1071,7 @@ function syncEngine2DState(): void {
   const activeCat = catList.find((c) => c.id === settings.catBreed) ?? catList[0];
   const nextCatId = activeCat?.id || 'black';
   const kbLayout: KeyboardLayoutId = normalizeKeyboardLayout(settings.keyboardLayout);
+  const kbLang: KeyboardLang = settings.keyboardLang === 'th' ? 'th' : 'en';
   const kbOrient: KeyboardOrientation = settings.keyboardOrientation === 'viewer' ? 'viewer' : 'cat';
   const tailMode: TailKeyMode =
     settings.tailKeyMode === 'custom' ||
@@ -1104,7 +1109,7 @@ function syncEngine2DState(): void {
   if (!settings.trackpadEnabled) lastPadPoints = [];
   engine.setTrackpad(settings.trackpadEnabled === true);
   engine.onTrackpad(lastPadPoints);
-  engine.setKeyboardConfig(kbLayout, kbOrient, settings.whiteKeyboard === true);
+  engine.setKeyboardConfig(kbLayout, kbOrient, settings.whiteKeyboard === true, kbLang);
   engine.setTailKeyConfig(tailMode, tailIds);
   engine.setPrivacyMode(privacyActive);
   engine.setEyeGazeMode(eyeGazeMode);
@@ -1423,6 +1428,7 @@ function syncMenuUI(): void {
   }
 
   const kbLayout: KeyboardLayoutId = normalizeKeyboardLayout(settings.keyboardLayout);
+  const kbLang: KeyboardLang = settings.keyboardLang === 'th' ? 'th' : 'en';
   const kbOrient: KeyboardOrientation = settings.keyboardOrientation === 'viewer' ? 'viewer' : 'cat';
   const tailMode: TailKeyMode =
     settings.tailKeyMode === 'custom' ||
@@ -1497,6 +1503,9 @@ function syncMenuUI(): void {
     });
     menuEl.querySelectorAll<HTMLButtonElement>('[data-kborient]').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.kborient === kbOrient);
+    });
+    menuEl.querySelectorAll<HTMLButtonElement>('[data-kblang]').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.kblang === kbLang);
     });
     menuEl.querySelectorAll<HTMLButtonElement>('[data-tailmode]').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.tailmode === tailMode);
@@ -1683,7 +1692,7 @@ function syncMenuUI(): void {
   if (!settings.trackpadEnabled) lastPadPoints = [];
   engine?.setTrackpad(settings.trackpadEnabled === true);
   engine?.onTrackpad(lastPadPoints);
-  engine?.setKeyboardConfig(kbLayout, kbOrient, settings.whiteKeyboard === true);
+  engine?.setKeyboardConfig(kbLayout, kbOrient, settings.whiteKeyboard === true, kbLang);
   engine?.setTailKeyConfig(tailMode, tailIds);
   engine?.setEyeGazeMode(eyeGazeMode);
   engine3d?.setEyeGazeMode(eyeGazeMode);
@@ -3835,6 +3844,13 @@ async function bootstrap(): Promise<void> {
     const kbOrientAttr = target.dataset.kborient;
     if (kbOrientAttr === 'cat' || kbOrientAttr === 'viewer') {
       void applySettingsPatch({ keyboardOrientation: kbOrientAttr });
+      closeContextMenu();
+      return;
+    }
+
+    const kbLangAttr = target.dataset.kblang;
+    if (kbLangAttr === 'en' || kbLangAttr === 'th') {
+      void applySettingsPatch({ keyboardLang: kbLangAttr });
       closeContextMenu();
       return;
     }

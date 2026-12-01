@@ -5,7 +5,7 @@ import {
   type CatEarShape,
   type CatSkinConfig,
 } from './catSkins';
-import type { KeyboardLayoutId, KeySpec } from './keyboardLayout';
+import type { KeyboardLayoutId, KeyboardLang, KeySpec } from './keyboardLayout';
 import type { PadPoint } from './trackpad';
 import type { CatHitZone, PeekEdge } from './catEngine';
 import { DEFAULT_TAIL_KEY_IDS, type KeyboardOrientation, type TailKeyMode } from './tailKeyTypes';
@@ -959,6 +959,7 @@ export class KuroCatEngine3D {
   private readonly scene = new THREE.Scene();
   private readonly camera: THREE.PerspectiveCamera;
   private readonly desk: KeyboardAndMouse3D;
+  private keyboardLang: KeyboardLang = 'en';
   private readonly furSystem = new FurShaderSystem();
 
   private readonly catRoot = new THREE.Group();
@@ -3605,8 +3606,13 @@ export class KuroCatEngine3D {
     }
   }
 
-  public setKeyboardConfig(layout: KeyboardLayoutId, orient: KeyboardOrientation, white = false): void {
-    this.desk.rebuildBoard(layout, orient, white);
+  public setKeyboardConfig(
+    layout: KeyboardLayoutId,
+    orient: KeyboardOrientation,
+    white = false,
+    keyboardLang: KeyboardLang = 'en',
+  ): void {
+    this.desk.rebuildBoard(layout, orient, white, keyboardLang);
     this.syncDeskFloorShadows();
     this.paws.L.keyId = null;
     this.paws.R.keyId = null;

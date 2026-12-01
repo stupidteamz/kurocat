@@ -523,6 +523,18 @@ pub fn normalize_keyboard_orientation(raw: &str) -> String {
     }
 }
 
+pub fn default_keyboard_lang() -> String {
+    "en".to_string()
+}
+
+pub fn normalize_keyboard_lang(raw: &str) -> String {
+    if raw.trim() == "th" {
+        "th".to_string()
+    } else {
+        "en".to_string()
+    }
+}
+
 pub fn default_tail_key_mode() -> String {
     "smart".to_string()
 }
@@ -623,6 +635,8 @@ pub struct AppSettings {
     pub white_keyboard: bool,
     #[serde(default = "default_keyboard_orientation")]
     pub keyboard_orientation: String,
+    #[serde(default = "default_keyboard_lang")]
+    pub keyboard_lang: String,
     #[serde(default = "default_privacy_password_guard")]
     pub privacy_password_guard: bool,
     #[serde(default = "default_tail_key_mode")]
@@ -701,6 +715,7 @@ impl Default for AppSettings {
             trackpad_enabled: false,
             white_keyboard: false,
             keyboard_orientation: default_keyboard_orientation(),
+            keyboard_lang: default_keyboard_lang(),
             privacy_password_guard: default_privacy_password_guard(),
             tail_key_mode: default_tail_key_mode(),
             tail_key_ids: default_tail_key_ids(),
@@ -772,6 +787,7 @@ pub fn load_settings() -> AppSettings {
             parsed.opacity = normalize_opacity(parsed.opacity);
             parsed.sound_volume = normalize_sound_volume(parsed.sound_volume);
             parsed.keyboard_layout = normalize_keyboard_layout(&parsed.keyboard_layout);
+            parsed.keyboard_lang = normalize_keyboard_lang(&parsed.keyboard_lang);
             parsed.tail_key_mode = normalize_tail_key_mode(&parsed.tail_key_mode);
             parsed.tail_key_ids = normalize_tail_key_ids(&parsed.tail_key_ids);
             parsed.render_mode = normalize_render_mode(&parsed.render_mode);

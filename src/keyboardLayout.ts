@@ -1,6 +1,7 @@
 import { MACBOOK_LAYOUT } from './macbookLayout';
 
 export type KeyboardLayoutId = '65' | '98' | '108' | 'macbook';
+export type KeyboardLang = 'en' | 'th';
 
 export function isKeyboardLayoutId(raw: unknown): raw is KeyboardLayoutId {
   return raw === '65' || raw === '98' || raw === '108' || raw === 'macbook';
@@ -14,6 +15,8 @@ export interface KeySpec {
   id: string;
   label: string;
   bubble: string;
+  labelTh?: string;
+  bubbleTh?: string;
   row: number;
   rowY?: number; // exact vertical row position in key units (defaults to row)
   rowSpan?: number; // vertical span in key units (defaults to 1; 2 for Numpad + and Numpad Enter)
@@ -61,63 +64,63 @@ const SPACE_ROW_65_MAC: KeySpec[] = [
 export const KEYBOARD_KEYS_65: KeySpec[] = [
   // Row 0: Esc + 1..0 + - + = + Backspace (15U total)
   { id: 'esc', label: 'ESC', bubble: 'Esc', row: 0, uStart: 0, uWidth: 1, accent: 'mod', vkCodes: [0x1b, 0xc0] },
-  { id: '1', label: '1', bubble: '1', row: 0, uStart: 1, uWidth: 1, vkCodes: [0x31, 0x61, 0x70] },
-  { id: '2', label: '2', bubble: '2', row: 0, uStart: 2, uWidth: 1, vkCodes: [0x32, 0x62, 0x71] },
-  { id: '3', label: '3', bubble: '3', row: 0, uStart: 3, uWidth: 1, vkCodes: [0x33, 0x63, 0x72] },
-  { id: '4', label: '4', bubble: '4', row: 0, uStart: 4, uWidth: 1, vkCodes: [0x34, 0x64, 0x73] },
-  { id: '5', label: '5', bubble: '5', row: 0, uStart: 5, uWidth: 1, vkCodes: [0x35, 0x65, 0x74] },
-  { id: '6', label: '6', bubble: '6', row: 0, uStart: 6, uWidth: 1, vkCodes: [0x36, 0x66, 0x75] },
-  { id: '7', label: '7', bubble: '7', row: 0, uStart: 7, uWidth: 1, vkCodes: [0x37, 0x67, 0x76] },
-  { id: '8', label: '8', bubble: '8', row: 0, uStart: 8, uWidth: 1, vkCodes: [0x38, 0x68, 0x77] },
-  { id: '9', label: '9', bubble: '9', row: 0, uStart: 9, uWidth: 1, vkCodes: [0x39, 0x69, 0x78] },
-  { id: '0', label: '0', bubble: '0', row: 0, uStart: 10, uWidth: 1, vkCodes: [0x30, 0x60, 0x79] },
-  { id: 'minus', label: '-', bubble: '-', row: 0, uStart: 11, uWidth: 1, vkCodes: [0xbd, 0x6d, 0x7a] },
-  { id: 'equal', label: '=', bubble: '=', row: 0, uStart: 12, uWidth: 1, vkCodes: [0xbb, 0x6b, 0x7b] },
+  { id: '1', label: '1', bubble: '1', labelTh: 'ๅ', bubbleTh: 'ๅ', row: 0, uStart: 1, uWidth: 1, vkCodes: [0x31, 0x61, 0x70] },
+  { id: '2', label: '2', bubble: '2', labelTh: '/', bubbleTh: '/', row: 0, uStart: 2, uWidth: 1, vkCodes: [0x32, 0x62, 0x71] },
+  { id: '3', label: '3', bubble: '3', labelTh: '-', bubbleTh: '-', row: 0, uStart: 3, uWidth: 1, vkCodes: [0x33, 0x63, 0x72] },
+  { id: '4', label: '4', bubble: '4', labelTh: 'ภ', bubbleTh: 'ภ', row: 0, uStart: 4, uWidth: 1, vkCodes: [0x34, 0x64, 0x73] },
+  { id: '5', label: '5', bubble: '5', labelTh: 'ถ', bubbleTh: 'ถ', row: 0, uStart: 5, uWidth: 1, vkCodes: [0x35, 0x65, 0x74] },
+  { id: '6', label: '6', bubble: '6', labelTh: 'ุ', bubbleTh: 'ุ', row: 0, uStart: 6, uWidth: 1, vkCodes: [0x36, 0x66, 0x75] },
+  { id: '7', label: '7', bubble: '7', labelTh: 'ึ', bubbleTh: 'ึ', row: 0, uStart: 7, uWidth: 1, vkCodes: [0x37, 0x67, 0x76] },
+  { id: '8', label: '8', bubble: '8', labelTh: 'ค', bubbleTh: 'ค', row: 0, uStart: 8, uWidth: 1, vkCodes: [0x38, 0x68, 0x77] },
+  { id: '9', label: '9', bubble: '9', labelTh: 'ต', bubbleTh: 'ต', row: 0, uStart: 9, uWidth: 1, vkCodes: [0x39, 0x69, 0x78] },
+  { id: '0', label: '0', bubble: '0', labelTh: 'จ', bubbleTh: 'จ', row: 0, uStart: 10, uWidth: 1, vkCodes: [0x30, 0x60, 0x79] },
+  { id: 'minus', label: '-', bubble: '-', labelTh: 'ข', bubbleTh: 'ข', row: 0, uStart: 11, uWidth: 1, vkCodes: [0xbd, 0x6d, 0x7a] },
+  { id: 'equal', label: '=', bubble: '=', labelTh: 'ช', bubbleTh: 'ช', row: 0, uStart: 12, uWidth: 1, vkCodes: [0xbb, 0x6b, 0x7b] },
   { id: 'bs', label: '⌫', bubble: '⌫', row: 0, uStart: 13, uWidth: 2, accent: 'mod', vkCodes: [0x08, 0x2e] },
 
   // Row 1: Tab + Q..P + [ ] \ (15U total; W orange gamer accent)
   { id: 'tab', label: '↹', bubble: 'Tab', row: 1, uStart: 0, uWidth: 1.5, accent: 'mod', vkCodes: [0x09] },
-  { id: 'q', label: 'Q', bubble: 'Q', row: 1, uStart: 1.5, uWidth: 1, vkCodes: [0x51] },
-  { id: 'w', label: 'W', bubble: 'W', row: 1, uStart: 2.5, uWidth: 1, accent: 'orange', vkCodes: [0x57] },
-  { id: 'e', label: 'E', bubble: 'E', row: 1, uStart: 3.5, uWidth: 1, vkCodes: [0x45] },
-  { id: 'r', label: 'R', bubble: 'R', row: 1, uStart: 4.5, uWidth: 1, vkCodes: [0x52] },
-  { id: 't', label: 'T', bubble: 'T', row: 1, uStart: 5.5, uWidth: 1, vkCodes: [0x54] },
-  { id: 'y', label: 'Y', bubble: 'Y', row: 1, uStart: 6.5, uWidth: 1, vkCodes: [0x59] },
-  { id: 'u', label: 'U', bubble: 'U', row: 1, uStart: 7.5, uWidth: 1, vkCodes: [0x55] },
-  { id: 'i', label: 'I', bubble: 'I', row: 1, uStart: 8.5, uWidth: 1, vkCodes: [0x49] },
-  { id: 'o', label: 'O', bubble: 'O', row: 1, uStart: 9.5, uWidth: 1, vkCodes: [0x4f] },
-  { id: 'p', label: 'P', bubble: 'P', row: 1, uStart: 10.5, uWidth: 1, vkCodes: [0x50] },
-  { id: 'lb', label: '[', bubble: '[', row: 1, uStart: 11.5, uWidth: 1, vkCodes: [0xdb] },
-  { id: 'rb', label: ']', bubble: ']', row: 1, uStart: 12.5, uWidth: 1, vkCodes: [0xdd] },
-  { id: 'bslash', label: '\\', bubble: '\\', row: 1, uStart: 13.5, uWidth: 1.5, accent: 'mod', vkCodes: [0xdc, 0x2d, 0x24] },
+  { id: 'q', label: 'Q', bubble: 'Q', labelTh: 'ๆ', bubbleTh: 'ๆ', row: 1, uStart: 1.5, uWidth: 1, vkCodes: [0x51] },
+  { id: 'w', label: 'W', bubble: 'W', labelTh: 'ำ', bubbleTh: 'ำ', row: 1, uStart: 2.5, uWidth: 1, accent: 'orange', vkCodes: [0x57] },
+  { id: 'e', label: 'E', bubble: 'E', labelTh: 'พ', bubbleTh: 'พ', row: 1, uStart: 3.5, uWidth: 1, vkCodes: [0x45] },
+  { id: 'r', label: 'R', bubble: 'R', labelTh: 'น', bubbleTh: 'น', row: 1, uStart: 4.5, uWidth: 1, vkCodes: [0x52] },
+  { id: 't', label: 'T', bubble: 'T', labelTh: 'ะ', bubbleTh: 'ะ', row: 1, uStart: 5.5, uWidth: 1, vkCodes: [0x54] },
+  { id: 'y', label: 'Y', bubble: 'Y', labelTh: 'ั', bubbleTh: 'ั', row: 1, uStart: 6.5, uWidth: 1, vkCodes: [0x59] },
+  { id: 'u', label: 'U', bubble: 'U', labelTh: 'ี', bubbleTh: 'ี', row: 1, uStart: 7.5, uWidth: 1, vkCodes: [0x55] },
+  { id: 'i', label: 'I', bubble: 'I', labelTh: 'ร', bubbleTh: 'ร', row: 1, uStart: 8.5, uWidth: 1, vkCodes: [0x49] },
+  { id: 'o', label: 'O', bubble: 'O', labelTh: 'น', bubbleTh: 'น', row: 1, uStart: 9.5, uWidth: 1, vkCodes: [0x4f] },
+  { id: 'p', label: 'P', bubble: 'P', labelTh: 'ย', bubbleTh: 'ย', row: 1, uStart: 10.5, uWidth: 1, vkCodes: [0x50] },
+  { id: 'lb', label: '[', bubble: '[', labelTh: 'บ', bubbleTh: 'บ', row: 1, uStart: 11.5, uWidth: 1, vkCodes: [0xdb] },
+  { id: 'rb', label: ']', bubble: ']', labelTh: 'ล', bubbleTh: 'ล', row: 1, uStart: 12.5, uWidth: 1, vkCodes: [0xdd] },
+  { id: 'bslash', label: '\\', bubble: '\\', labelTh: 'ฃ', bubbleTh: 'ฃ', row: 1, uStart: 13.5, uWidth: 1.5, accent: 'mod', vkCodes: [0xdc, 0x2d, 0x24] },
 
   // Row 2: Caps + A..L + ; ' + Enter (15U total; A/S/D orange accents)
   { id: 'caps', label: '⇪', bubble: 'Caps', row: 2, uStart: 0, uWidth: 1.75, accent: 'mod', vkCodes: [0x14] },
-  { id: 'a', label: 'A', bubble: 'A', row: 2, uStart: 1.75, uWidth: 1, accent: 'orange', vkCodes: [0x41] },
-  { id: 's', label: 'S', bubble: 'S', row: 2, uStart: 2.75, uWidth: 1, accent: 'orange', vkCodes: [0x53] },
-  { id: 'd', label: 'D', bubble: 'D', row: 2, uStart: 3.75, uWidth: 1, accent: 'orange', vkCodes: [0x44] },
-  { id: 'f', label: 'F', bubble: 'F', row: 2, uStart: 4.75, uWidth: 1, vkCodes: [0x46] },
-  { id: 'g', label: 'G', bubble: 'G', row: 2, uStart: 5.75, uWidth: 1, vkCodes: [0x47] },
-  { id: 'h', label: 'H', bubble: 'H', row: 2, uStart: 6.75, uWidth: 1, vkCodes: [0x48] },
-  { id: 'j', label: 'J', bubble: 'J', row: 2, uStart: 7.75, uWidth: 1, vkCodes: [0x4a] },
-  { id: 'k', label: 'K', bubble: 'K', row: 2, uStart: 8.75, uWidth: 1, vkCodes: [0x4b] },
-  { id: 'l', label: 'L', bubble: 'L', row: 2, uStart: 9.75, uWidth: 1, vkCodes: [0x4c] },
-  { id: 'semi', label: ';', bubble: ';', row: 2, uStart: 10.75, uWidth: 1, vkCodes: [0xba] },
-  { id: 'quote', label: "'", bubble: "'", row: 2, uStart: 11.75, uWidth: 1, vkCodes: [0xde] },
+  { id: 'a', label: 'A', bubble: 'A', labelTh: 'ฟ', bubbleTh: 'ฟ', row: 2, uStart: 1.75, uWidth: 1, accent: 'orange', vkCodes: [0x41] },
+  { id: 's', label: 'S', bubble: 'S', labelTh: 'ห', bubbleTh: 'ห', row: 2, uStart: 2.75, uWidth: 1, accent: 'orange', vkCodes: [0x53] },
+  { id: 'd', label: 'D', bubble: 'D', labelTh: 'ก', bubbleTh: 'ก', row: 2, uStart: 3.75, uWidth: 1, accent: 'orange', vkCodes: [0x44] },
+  { id: 'f', label: 'F', bubble: 'F', labelTh: 'ด', bubbleTh: 'ด', row: 2, uStart: 4.75, uWidth: 1, vkCodes: [0x46] },
+  { id: 'g', label: 'G', bubble: 'G', labelTh: 'เ', bubbleTh: 'เ', row: 2, uStart: 5.75, uWidth: 1, vkCodes: [0x47] },
+  { id: 'h', label: 'H', bubble: 'H', labelTh: '้', bubbleTh: '้', row: 2, uStart: 6.75, uWidth: 1, vkCodes: [0x48] },
+  { id: 'j', label: 'J', bubble: 'J', labelTh: '่', bubbleTh: '่', row: 2, uStart: 7.75, uWidth: 1, vkCodes: [0x4a] },
+  { id: 'k', label: 'K', bubble: 'K', labelTh: 'า', bubbleTh: 'า', row: 2, uStart: 8.75, uWidth: 1, vkCodes: [0x4b] },
+  { id: 'l', label: 'L', bubble: 'L', labelTh: 'ส', bubbleTh: 'ส', row: 2, uStart: 9.75, uWidth: 1, vkCodes: [0x4c] },
+  { id: 'semi', label: ';', bubble: ';', labelTh: 'ว', bubbleTh: 'ว', row: 2, uStart: 10.75, uWidth: 1, vkCodes: [0xba] },
+  { id: 'quote', label: "'", bubble: "'", labelTh: 'ง', bubbleTh: 'ง', row: 2, uStart: 11.75, uWidth: 1, vkCodes: [0xde] },
   { id: 'enter', label: '↵', bubble: '↵', row: 2, uStart: 12.75, uWidth: 2.25, accent: 'orange', vkCodes: [0x0d, VK_NUMPAD_ENTER] },
 
   // Row 3: LShift + Z..M + , . / + RShift (15U total)
   { id: 'lshift', label: '⇧', bubble: '⇧', row: 3, uStart: 0, uWidth: 2.25, accent: 'mod', vkCodes: [0xa0, 0x10] },
-  { id: 'z', label: 'Z', bubble: 'Z', row: 3, uStart: 2.25, uWidth: 1, vkCodes: [0x5a] },
-  { id: 'x', label: 'X', bubble: 'X', row: 3, uStart: 3.25, uWidth: 1, vkCodes: [0x58] },
-  { id: 'c', label: 'C', bubble: 'C', row: 3, uStart: 4.25, uWidth: 1, vkCodes: [0x43] },
-  { id: 'v', label: 'V', bubble: 'V', row: 3, uStart: 5.25, uWidth: 1, vkCodes: [0x56] },
-  { id: 'b', label: 'B', bubble: 'B', row: 3, uStart: 6.25, uWidth: 1, vkCodes: [0x42] },
-  { id: 'n', label: 'N', bubble: 'N', row: 3, uStart: 7.25, uWidth: 1, vkCodes: [0x4e] },
-  { id: 'm', label: 'M', bubble: 'M', row: 3, uStart: 8.25, uWidth: 1, vkCodes: [0x4d] },
-  { id: 'comma', label: ',', bubble: ',', row: 3, uStart: 9.25, uWidth: 1, vkCodes: [0xbc] },
-  { id: 'dot', label: '.', bubble: '.', row: 3, uStart: 10.25, uWidth: 1, vkCodes: [0xbe, 0x6e] },
-  { id: 'slash', label: '/', bubble: '/', row: 3, uStart: 11.25, uWidth: 1, vkCodes: [0xbf, 0x6f] },
+  { id: 'z', label: 'Z', bubble: 'Z', labelTh: 'ผ', bubbleTh: 'ผ', row: 3, uStart: 2.25, uWidth: 1, vkCodes: [0x5a] },
+  { id: 'x', label: 'X', bubble: 'X', labelTh: 'ป', bubbleTh: 'ป', row: 3, uStart: 3.25, uWidth: 1, vkCodes: [0x58] },
+  { id: 'c', label: 'C', bubble: 'C', labelTh: 'แ', bubbleTh: 'แ', row: 3, uStart: 4.25, uWidth: 1, vkCodes: [0x43] },
+  { id: 'v', label: 'V', bubble: 'V', labelTh: 'อ', bubbleTh: 'อ', row: 3, uStart: 5.25, uWidth: 1, vkCodes: [0x56] },
+  { id: 'b', label: 'B', bubble: 'B', labelTh: 'ิ', bubbleTh: 'ิ', row: 3, uStart: 6.25, uWidth: 1, vkCodes: [0x42] },
+  { id: 'n', label: 'N', bubble: 'N', labelTh: 'ื', bubbleTh: 'ื', row: 3, uStart: 7.25, uWidth: 1, vkCodes: [0x4e] },
+  { id: 'm', label: 'M', bubble: 'M', labelTh: 'ท', bubbleTh: 'ท', row: 3, uStart: 8.25, uWidth: 1, vkCodes: [0x4d] },
+  { id: 'comma', label: ',', bubble: ',', labelTh: 'ม', bubbleTh: 'ม', row: 3, uStart: 9.25, uWidth: 1, vkCodes: [0xbc] },
+  { id: 'dot', label: '.', bubble: '.', labelTh: 'ใ', bubbleTh: 'ใ', row: 3, uStart: 10.25, uWidth: 1, vkCodes: [0xbe, 0x6e] },
+  { id: 'slash', label: '/', bubble: '/', labelTh: 'ฝ', bubbleTh: 'ฝ', row: 3, uStart: 11.25, uWidth: 1, vkCodes: [0xbf, 0x6f] },
   { id: 'rshift', label: '⇧', bubble: '⇧', row: 3, uStart: 12.25, uWidth: 2.75, accent: 'mod', vkCodes: [0xa1] },
 
   // Row 4: space-row modifiers (per platform) + Left Down Up Right (rotates 180° to top row closest to cat!) (15U total)
@@ -180,18 +183,18 @@ export const KEYBOARD_KEYS_108: KeySpec[] = [
 
   // Row 1 (rowY=1.25): ` 1..0 - = Backspace | Ins Hom PgU | Num / * - (21 keys)
   { id: 'grave', label: '`', bubble: '`', row: 1, rowY: 1.25, uStart: 0, uWidth: 1, vkCodes: [0xc0] },
-  { id: '1', label: '1', bubble: '1', row: 1, rowY: 1.25, uStart: 1, uWidth: 1, vkCodes: [0x31] },
-  { id: '2', label: '2', bubble: '2', row: 1, rowY: 1.25, uStart: 2, uWidth: 1, vkCodes: [0x32] },
-  { id: '3', label: '3', bubble: '3', row: 1, rowY: 1.25, uStart: 3, uWidth: 1, vkCodes: [0x33] },
-  { id: '4', label: '4', bubble: '4', row: 1, rowY: 1.25, uStart: 4, uWidth: 1, vkCodes: [0x34] },
-  { id: '5', label: '5', bubble: '5', row: 1, rowY: 1.25, uStart: 5, uWidth: 1, vkCodes: [0x35] },
-  { id: '6', label: '6', bubble: '6', row: 1, rowY: 1.25, uStart: 6, uWidth: 1, vkCodes: [0x36] },
-  { id: '7', label: '7', bubble: '7', row: 1, rowY: 1.25, uStart: 7, uWidth: 1, vkCodes: [0x37] },
-  { id: '8', label: '8', bubble: '8', row: 1, rowY: 1.25, uStart: 8, uWidth: 1, vkCodes: [0x38] },
-  { id: '9', label: '9', bubble: '9', row: 1, rowY: 1.25, uStart: 9, uWidth: 1, vkCodes: [0x39] },
-  { id: '0', label: '0', bubble: '0', row: 1, rowY: 1.25, uStart: 10, uWidth: 1, vkCodes: [0x30] },
-  { id: 'minus', label: '-', bubble: '-', row: 1, rowY: 1.25, uStart: 11, uWidth: 1, vkCodes: [0xbd] },
-  { id: 'equal', label: '=', bubble: '=', row: 1, rowY: 1.25, uStart: 12, uWidth: 1, vkCodes: [0xbb] },
+  { id: '1', label: '1', bubble: '1', labelTh: 'ๅ', bubbleTh: 'ๅ', row: 1, rowY: 1.25, uStart: 1, uWidth: 1, vkCodes: [0x31] },
+  { id: '2', label: '2', bubble: '2', labelTh: '/', bubbleTh: '/', row: 1, rowY: 1.25, uStart: 2, uWidth: 1, vkCodes: [0x32] },
+  { id: '3', label: '3', bubble: '3', labelTh: '-', bubbleTh: '-', row: 1, rowY: 1.25, uStart: 3, uWidth: 1, vkCodes: [0x33] },
+  { id: '4', label: '4', bubble: '4', labelTh: 'ภ', bubbleTh: 'ภ', row: 1, rowY: 1.25, uStart: 4, uWidth: 1, vkCodes: [0x34] },
+  { id: '5', label: '5', bubble: '5', labelTh: 'ถ', bubbleTh: 'ถ', row: 1, rowY: 1.25, uStart: 5, uWidth: 1, vkCodes: [0x35] },
+  { id: '6', label: '6', bubble: '6', labelTh: 'ุ', bubbleTh: 'ุ', row: 1, rowY: 1.25, uStart: 6, uWidth: 1, vkCodes: [0x36] },
+  { id: '7', label: '7', bubble: '7', labelTh: 'ึ', bubbleTh: 'ึ', row: 1, rowY: 1.25, uStart: 7, uWidth: 1, vkCodes: [0x37] },
+  { id: '8', label: '8', bubble: '8', labelTh: 'ค', bubbleTh: 'ค', row: 1, rowY: 1.25, uStart: 8, uWidth: 1, vkCodes: [0x38] },
+  { id: '9', label: '9', bubble: '9', labelTh: 'ต', bubbleTh: 'ต', row: 1, rowY: 1.25, uStart: 9, uWidth: 1, vkCodes: [0x39] },
+  { id: '0', label: '0', bubble: '0', labelTh: 'จ', bubbleTh: 'จ', row: 1, rowY: 1.25, uStart: 10, uWidth: 1, vkCodes: [0x30] },
+  { id: 'minus', label: '-', bubble: '-', labelTh: 'ข', bubbleTh: 'ข', row: 1, rowY: 1.25, uStart: 11, uWidth: 1, vkCodes: [0xbd] },
+  { id: 'equal', label: '=', bubble: '=', labelTh: 'ช', bubbleTh: 'ช', row: 1, rowY: 1.25, uStart: 12, uWidth: 1, vkCodes: [0xbb] },
   { id: 'bs', label: '⌫', bubble: '⌫', row: 1, rowY: 1.25, uStart: 13, uWidth: 2, accent: 'mod', vkCodes: [0x08] },
   { id: 'ins', label: 'Ins', bubble: 'Ins', row: 1, rowY: 1.25, uStart: NAV_X, uWidth: 1, accent: 'mod', vkCodes: [0x2d] },
   { id: 'home', label: 'Hm', bubble: 'Home', row: 1, rowY: 1.25, uStart: NAV_X + 1, uWidth: 1, accent: 'mod', vkCodes: [0x24] },
@@ -203,19 +206,19 @@ export const KEYBOARD_KEYS_108: KeySpec[] = [
 
   // Row 2 (rowY=2.25): Tab Q..P [ ] \ | Del End PgD | 7 8 9 +(2U tall) (21 keys)
   { id: 'tab', label: '↹', bubble: 'Tab', row: 2, rowY: 2.25, uStart: 0, uWidth: 1.5, accent: 'mod', vkCodes: [0x09] },
-  { id: 'q', label: 'Q', bubble: 'Q', row: 2, rowY: 2.25, uStart: 1.5, uWidth: 1, vkCodes: [0x51] },
-  { id: 'w', label: 'W', bubble: 'W', row: 2, rowY: 2.25, uStart: 2.5, uWidth: 1, accent: 'orange', vkCodes: [0x57] },
-  { id: 'e', label: 'E', bubble: 'E', row: 2, rowY: 2.25, uStart: 3.5, uWidth: 1, vkCodes: [0x45] },
-  { id: 'r', label: 'R', bubble: 'R', row: 2, rowY: 2.25, uStart: 4.5, uWidth: 1, vkCodes: [0x52] },
-  { id: 't', label: 'T', bubble: 'T', row: 2, rowY: 2.25, uStart: 5.5, uWidth: 1, vkCodes: [0x54] },
-  { id: 'y', label: 'Y', bubble: 'Y', row: 2, rowY: 2.25, uStart: 6.5, uWidth: 1, vkCodes: [0x59] },
-  { id: 'u', label: 'U', bubble: 'U', row: 2, rowY: 2.25, uStart: 7.5, uWidth: 1, vkCodes: [0x55] },
-  { id: 'i', label: 'I', bubble: 'I', row: 2, rowY: 2.25, uStart: 8.5, uWidth: 1, vkCodes: [0x49] },
-  { id: 'o', label: 'O', bubble: 'O', row: 2, rowY: 2.25, uStart: 9.5, uWidth: 1, vkCodes: [0x4f] },
-  { id: 'p', label: 'P', bubble: 'P', row: 2, rowY: 2.25, uStart: 10.5, uWidth: 1, vkCodes: [0x50] },
-  { id: 'lb', label: '[', bubble: '[', row: 2, rowY: 2.25, uStart: 11.5, uWidth: 1, vkCodes: [0xdb] },
-  { id: 'rb', label: ']', bubble: ']', row: 2, rowY: 2.25, uStart: 12.5, uWidth: 1, vkCodes: [0xdd] },
-  { id: 'bslash', label: '\\', bubble: '\\', row: 2, rowY: 2.25, uStart: 13.5, uWidth: 1.5, accent: 'mod', vkCodes: [0xdc] },
+  { id: 'q', label: 'Q', bubble: 'Q', labelTh: 'ๆ', bubbleTh: 'ๆ', row: 2, rowY: 2.25, uStart: 1.5, uWidth: 1, vkCodes: [0x51] },
+  { id: 'w', label: 'W', bubble: 'W', labelTh: 'ำ', bubbleTh: 'ำ', row: 2, rowY: 2.25, uStart: 2.5, uWidth: 1, accent: 'orange', vkCodes: [0x57] },
+  { id: 'e', label: 'E', bubble: 'E', labelTh: 'พ', bubbleTh: 'พ', row: 2, rowY: 2.25, uStart: 3.5, uWidth: 1, vkCodes: [0x45] },
+  { id: 'r', label: 'R', bubble: 'R', labelTh: 'น', bubbleTh: 'น', row: 2, rowY: 2.25, uStart: 4.5, uWidth: 1, vkCodes: [0x52] },
+  { id: 't', label: 'T', bubble: 'T', labelTh: 'ะ', bubbleTh: 'ะ', row: 2, rowY: 2.25, uStart: 5.5, uWidth: 1, vkCodes: [0x54] },
+  { id: 'y', label: 'Y', bubble: 'Y', labelTh: 'ั', bubbleTh: 'ั', row: 2, rowY: 2.25, uStart: 6.5, uWidth: 1, vkCodes: [0x59] },
+  { id: 'u', label: 'U', bubble: 'U', labelTh: 'ี', bubbleTh: 'ี', row: 2, rowY: 2.25, uStart: 7.5, uWidth: 1, vkCodes: [0x55] },
+  { id: 'i', label: 'I', bubble: 'I', labelTh: 'ร', bubbleTh: 'ร', row: 2, rowY: 2.25, uStart: 8.5, uWidth: 1, vkCodes: [0x49] },
+  { id: 'o', label: 'O', bubble: 'O', labelTh: 'น', bubbleTh: 'น', row: 2, rowY: 2.25, uStart: 9.5, uWidth: 1, vkCodes: [0x4f] },
+  { id: 'p', label: 'P', bubble: 'P', labelTh: 'ย', bubbleTh: 'ย', row: 2, rowY: 2.25, uStart: 10.5, uWidth: 1, vkCodes: [0x50] },
+  { id: 'lb', label: '[', bubble: '[', labelTh: 'บ', bubbleTh: 'บ', row: 2, rowY: 2.25, uStart: 11.5, uWidth: 1, vkCodes: [0xdb] },
+  { id: 'rb', label: ']', bubble: ']', labelTh: 'ล', bubbleTh: 'ล', row: 2, rowY: 2.25, uStart: 12.5, uWidth: 1, vkCodes: [0xdd] },
+  { id: 'bslash', label: '\\', bubble: '\\', labelTh: 'ฃ', bubbleTh: 'ฃ', row: 2, rowY: 2.25, uStart: 13.5, uWidth: 1.5, accent: 'mod', vkCodes: [0xdc] },
   { id: 'del', label: 'Del', bubble: 'Del', row: 2, rowY: 2.25, uStart: NAV_X, uWidth: 1, accent: 'mod', vkCodes: [0x2e] },
   { id: 'end', label: 'End', bubble: 'End', row: 2, rowY: 2.25, uStart: NAV_X + 1, uWidth: 1, accent: 'mod', vkCodes: [0x23] },
   { id: 'pgdn', label: 'PD', bubble: 'PgDn', row: 2, rowY: 2.25, uStart: NAV_X + 2, uWidth: 1, accent: 'mod', vkCodes: [0x22] },
@@ -226,17 +229,17 @@ export const KEYBOARD_KEYS_108: KeySpec[] = [
 
   // Row 3 (rowY=3.25): Caps A..L ; ' Enter | (nav gap) | 4 5 6 (16 keys)
   { id: 'caps', label: '⇪', bubble: 'Caps', row: 3, rowY: 3.25, uStart: 0, uWidth: 1.75, accent: 'mod', vkCodes: [0x14] },
-  { id: 'a', label: 'A', bubble: 'A', row: 3, rowY: 3.25, uStart: 1.75, uWidth: 1, accent: 'orange', vkCodes: [0x41] },
-  { id: 's', label: 'S', bubble: 'S', row: 3, rowY: 3.25, uStart: 2.75, uWidth: 1, accent: 'orange', vkCodes: [0x53] },
-  { id: 'd', label: 'D', bubble: 'D', row: 3, rowY: 3.25, uStart: 3.75, uWidth: 1, accent: 'orange', vkCodes: [0x44] },
-  { id: 'f', label: 'F', bubble: 'F', row: 3, rowY: 3.25, uStart: 4.75, uWidth: 1, vkCodes: [0x46] },
-  { id: 'g', label: 'G', bubble: 'G', row: 3, rowY: 3.25, uStart: 5.75, uWidth: 1, vkCodes: [0x47] },
-  { id: 'h', label: 'H', bubble: 'H', row: 3, rowY: 3.25, uStart: 6.75, uWidth: 1, vkCodes: [0x48] },
-  { id: 'j', label: 'J', bubble: 'J', row: 3, rowY: 3.25, uStart: 7.75, uWidth: 1, vkCodes: [0x4a] },
-  { id: 'k', label: 'K', bubble: 'K', row: 3, rowY: 3.25, uStart: 8.75, uWidth: 1, vkCodes: [0x4b] },
-  { id: 'l', label: 'L', bubble: 'L', row: 3, rowY: 3.25, uStart: 9.75, uWidth: 1, vkCodes: [0x4c] },
-  { id: 'semi', label: ';', bubble: ';', row: 3, rowY: 3.25, uStart: 10.75, uWidth: 1, vkCodes: [0xba] },
-  { id: 'quote', label: "'", bubble: "'", row: 3, rowY: 3.25, uStart: 11.75, uWidth: 1, vkCodes: [0xde] },
+  { id: 'a', label: 'A', bubble: 'A', labelTh: 'ฟ', bubbleTh: 'ฟ', row: 3, rowY: 3.25, uStart: 1.75, uWidth: 1, accent: 'orange', vkCodes: [0x41] },
+  { id: 's', label: 'S', bubble: 'S', labelTh: 'ห', bubbleTh: 'ห', row: 3, rowY: 3.25, uStart: 2.75, uWidth: 1, accent: 'orange', vkCodes: [0x53] },
+  { id: 'd', label: 'D', bubble: 'D', labelTh: 'ก', bubbleTh: 'ก', row: 3, rowY: 3.25, uStart: 3.75, uWidth: 1, accent: 'orange', vkCodes: [0x44] },
+  { id: 'f', label: 'F', bubble: 'F', labelTh: 'ด', bubbleTh: 'ด', row: 3, rowY: 3.25, uStart: 4.75, uWidth: 1, vkCodes: [0x46] },
+  { id: 'g', label: 'G', bubble: 'G', labelTh: 'เ', bubbleTh: 'เ', row: 3, rowY: 3.25, uStart: 5.75, uWidth: 1, vkCodes: [0x47] },
+  { id: 'h', label: 'H', bubble: 'H', labelTh: '้', bubbleTh: '้', row: 3, rowY: 3.25, uStart: 6.75, uWidth: 1, vkCodes: [0x48] },
+  { id: 'j', label: 'J', bubble: 'J', labelTh: '่', bubbleTh: '่', row: 3, rowY: 3.25, uStart: 7.75, uWidth: 1, vkCodes: [0x4a] },
+  { id: 'k', label: 'K', bubble: 'K', labelTh: 'า', bubbleTh: 'า', row: 3, rowY: 3.25, uStart: 8.75, uWidth: 1, vkCodes: [0x4b] },
+  { id: 'l', label: 'L', bubble: 'L', labelTh: 'ส', bubbleTh: 'ส', row: 3, rowY: 3.25, uStart: 9.75, uWidth: 1, vkCodes: [0x4c] },
+  { id: 'semi', label: ';', bubble: ';', labelTh: 'ว', bubbleTh: 'ว', row: 3, rowY: 3.25, uStart: 10.75, uWidth: 1, vkCodes: [0xba] },
+  { id: 'quote', label: "'", bubble: "'", labelTh: 'ง', bubbleTh: 'ง', row: 3, rowY: 3.25, uStart: 11.75, uWidth: 1, vkCodes: [0xde] },
   { id: 'enter', label: '↵', bubble: '↵', row: 3, rowY: 3.25, uStart: 12.75, uWidth: 2.25, accent: 'orange', vkCodes: [0x0d] },
   { id: 'np_4', label: '4', bubble: 'Num4', row: 3, rowY: 3.25, uStart: NUM_X, uWidth: 1, vkCodes: [0x64] },
   { id: 'np_5', label: '5', bubble: 'Num5', row: 3, rowY: 3.25, uStart: NUM_X + 1, uWidth: 1, vkCodes: [0x65] },
@@ -244,16 +247,16 @@ export const KEYBOARD_KEYS_108: KeySpec[] = [
 
   // Row 4 (rowY=4.25): LShift Z..M , . / RShift(orange) | Up | 1 2 3 NumEnter(2U tall, orange!) (17 keys)
   { id: 'lshift', label: '⇧', bubble: '⇧', row: 4, rowY: 4.25, uStart: 0, uWidth: 2.25, accent: 'mod', vkCodes: [0xa0, 0x10] },
-  { id: 'z', label: 'Z', bubble: 'Z', row: 4, rowY: 4.25, uStart: 2.25, uWidth: 1, vkCodes: [0x5a] },
-  { id: 'x', label: 'X', bubble: 'X', row: 4, rowY: 4.25, uStart: 3.25, uWidth: 1, vkCodes: [0x58] },
-  { id: 'c', label: 'C', bubble: 'C', row: 4, rowY: 4.25, uStart: 4.25, uWidth: 1, vkCodes: [0x43] },
-  { id: 'v', label: 'V', bubble: 'V', row: 4, rowY: 4.25, uStart: 5.25, uWidth: 1, vkCodes: [0x56] },
-  { id: 'b', label: 'B', bubble: 'B', row: 4, rowY: 4.25, uStart: 6.25, uWidth: 1, vkCodes: [0x42] },
-  { id: 'n', label: 'N', bubble: 'N', row: 4, rowY: 4.25, uStart: 7.25, uWidth: 1, vkCodes: [0x4e] },
-  { id: 'm', label: 'M', bubble: 'M', row: 4, rowY: 4.25, uStart: 8.25, uWidth: 1, vkCodes: [0x4d] },
-  { id: 'comma', label: ',', bubble: ',', row: 4, rowY: 4.25, uStart: 9.25, uWidth: 1, vkCodes: [0xbc] },
-  { id: 'dot', label: '.', bubble: '.', row: 4, rowY: 4.25, uStart: 10.25, uWidth: 1, vkCodes: [0xbe] },
-  { id: 'slash', label: '/', bubble: '/', row: 4, rowY: 4.25, uStart: 11.25, uWidth: 1, vkCodes: [0xbf] },
+  { id: 'z', label: 'Z', bubble: 'Z', labelTh: 'ผ', bubbleTh: 'ผ', row: 4, rowY: 4.25, uStart: 2.25, uWidth: 1, vkCodes: [0x5a] },
+  { id: 'x', label: 'X', bubble: 'X', labelTh: 'ป', bubbleTh: 'ป', row: 4, rowY: 4.25, uStart: 3.25, uWidth: 1, vkCodes: [0x58] },
+  { id: 'c', label: 'C', bubble: 'C', labelTh: 'แ', bubbleTh: 'แ', row: 4, rowY: 4.25, uStart: 4.25, uWidth: 1, vkCodes: [0x43] },
+  { id: 'v', label: 'V', bubble: 'V', labelTh: 'อ', bubbleTh: 'อ', row: 4, rowY: 4.25, uStart: 5.25, uWidth: 1, vkCodes: [0x56] },
+  { id: 'b', label: 'B', bubble: 'B', labelTh: 'ิ', bubbleTh: 'ิ', row: 4, rowY: 4.25, uStart: 6.25, uWidth: 1, vkCodes: [0x42] },
+  { id: 'n', label: 'N', bubble: 'N', labelTh: 'ื', bubbleTh: 'ื', row: 4, rowY: 4.25, uStart: 7.25, uWidth: 1, vkCodes: [0x4e] },
+  { id: 'm', label: 'M', bubble: 'M', labelTh: 'ท', bubbleTh: 'ท', row: 4, rowY: 4.25, uStart: 8.25, uWidth: 1, vkCodes: [0x4d] },
+  { id: 'comma', label: ',', bubble: ',', labelTh: 'ม', bubbleTh: 'ม', row: 4, rowY: 4.25, uStart: 9.25, uWidth: 1, vkCodes: [0xbc] },
+  { id: 'dot', label: '.', bubble: '.', labelTh: 'ใ', bubbleTh: 'ใ', row: 4, rowY: 4.25, uStart: 10.25, uWidth: 1, vkCodes: [0xbe] },
+  { id: 'slash', label: '/', bubble: '/', labelTh: 'ฝ', bubbleTh: 'ฝ', row: 4, rowY: 4.25, uStart: 11.25, uWidth: 1, vkCodes: [0xbf] },
   { id: 'rshift', label: '⇧', bubble: '⇧', row: 4, rowY: 4.25, uStart: 12.25, uWidth: 2.75, accent: 'mod', vkCodes: [0xa1] },
   { id: 'up', label: '↑', bubble: '↑', row: 4, rowY: 4.25, uStart: NAV_X + 1, uWidth: 1, accent: 'mod', vkCodes: [0x26] },
   { id: 'np_1', label: '1', bubble: 'Num1', row: 4, rowY: 4.25, uStart: NUM_X, uWidth: 1, vkCodes: [0x61] },
@@ -317,18 +320,18 @@ export const KEYBOARD_KEYS_98: KeySpec[] = [
 
   // Row 1 (rowY=1.25): ` 1..0 - = Backspace | Num / * - (18 keys)
   { id: 'grave', label: '`', bubble: '`', row: 1, rowY: 1.25, uStart: 0, uWidth: 1, vkCodes: [0xc0] },
-  { id: '1', label: '1', bubble: '1', row: 1, rowY: 1.25, uStart: 1, uWidth: 1, vkCodes: [0x31] },
-  { id: '2', label: '2', bubble: '2', row: 1, rowY: 1.25, uStart: 2, uWidth: 1, vkCodes: [0x32] },
-  { id: '3', label: '3', bubble: '3', row: 1, rowY: 1.25, uStart: 3, uWidth: 1, vkCodes: [0x33] },
-  { id: '4', label: '4', bubble: '4', row: 1, rowY: 1.25, uStart: 4, uWidth: 1, vkCodes: [0x34] },
-  { id: '5', label: '5', bubble: '5', row: 1, rowY: 1.25, uStart: 5, uWidth: 1, vkCodes: [0x35] },
-  { id: '6', label: '6', bubble: '6', row: 1, rowY: 1.25, uStart: 6, uWidth: 1, vkCodes: [0x36] },
-  { id: '7', label: '7', bubble: '7', row: 1, rowY: 1.25, uStart: 7, uWidth: 1, vkCodes: [0x37] },
-  { id: '8', label: '8', bubble: '8', row: 1, rowY: 1.25, uStart: 8, uWidth: 1, vkCodes: [0x38] },
-  { id: '9', label: '9', bubble: '9', row: 1, rowY: 1.25, uStart: 9, uWidth: 1, vkCodes: [0x39] },
-  { id: '0', label: '0', bubble: '0', row: 1, rowY: 1.25, uStart: 10, uWidth: 1, vkCodes: [0x30] },
-  { id: 'minus', label: '-', bubble: '-', row: 1, rowY: 1.25, uStart: 11, uWidth: 1, vkCodes: [0xbd] },
-  { id: 'equal', label: '=', bubble: '=', row: 1, rowY: 1.25, uStart: 12, uWidth: 1, vkCodes: [0xbb] },
+  { id: '1', label: '1', bubble: '1', labelTh: 'ๅ', bubbleTh: 'ๅ', row: 1, rowY: 1.25, uStart: 1, uWidth: 1, vkCodes: [0x31] },
+  { id: '2', label: '2', bubble: '2', labelTh: '/', bubbleTh: '/', row: 1, rowY: 1.25, uStart: 2, uWidth: 1, vkCodes: [0x32] },
+  { id: '3', label: '3', bubble: '3', labelTh: '-', bubbleTh: '-', row: 1, rowY: 1.25, uStart: 3, uWidth: 1, vkCodes: [0x33] },
+  { id: '4', label: '4', bubble: '4', labelTh: 'ภ', bubbleTh: 'ภ', row: 1, rowY: 1.25, uStart: 4, uWidth: 1, vkCodes: [0x34] },
+  { id: '5', label: '5', bubble: '5', labelTh: 'ถ', bubbleTh: 'ถ', row: 1, rowY: 1.25, uStart: 5, uWidth: 1, vkCodes: [0x35] },
+  { id: '6', label: '6', bubble: '6', labelTh: 'ุ', bubbleTh: 'ุ', row: 1, rowY: 1.25, uStart: 6, uWidth: 1, vkCodes: [0x36] },
+  { id: '7', label: '7', bubble: '7', labelTh: 'ึ', bubbleTh: 'ึ', row: 1, rowY: 1.25, uStart: 7, uWidth: 1, vkCodes: [0x37] },
+  { id: '8', label: '8', bubble: '8', labelTh: 'ค', bubbleTh: 'ค', row: 1, rowY: 1.25, uStart: 8, uWidth: 1, vkCodes: [0x38] },
+  { id: '9', label: '9', bubble: '9', labelTh: 'ต', bubbleTh: 'ต', row: 1, rowY: 1.25, uStart: 9, uWidth: 1, vkCodes: [0x39] },
+  { id: '0', label: '0', bubble: '0', labelTh: 'จ', bubbleTh: 'จ', row: 1, rowY: 1.25, uStart: 10, uWidth: 1, vkCodes: [0x30] },
+  { id: 'minus', label: '-', bubble: '-', labelTh: 'ข', bubbleTh: 'ข', row: 1, rowY: 1.25, uStart: 11, uWidth: 1, vkCodes: [0xbd] },
+  { id: 'equal', label: '=', bubble: '=', labelTh: 'ช', bubbleTh: 'ช', row: 1, rowY: 1.25, uStart: 12, uWidth: 1, vkCodes: [0xbb] },
   { id: 'bs', label: '⌫', bubble: '⌫', row: 1, rowY: 1.25, uStart: 13, uWidth: 2, accent: 'mod', vkCodes: [0x08] },
   { id: 'numlk', label: 'Num', bubble: 'Num', row: 1, rowY: 1.25, uStart: NUM98_X, uWidth: 1, accent: 'mod', vkCodes: [0x90] },
   { id: 'np_div', label: '/', bubble: 'Num/', row: 1, rowY: 1.25, uStart: NUM98_X + 1, uWidth: 1, accent: 'mod', vkCodes: [0x6f] },
@@ -337,19 +340,19 @@ export const KEYBOARD_KEYS_98: KeySpec[] = [
 
   // Row 2 (rowY=2.25): Tab Q..P [ ] \ | 7 8 9 +(2U tall) (18 keys)
   { id: 'tab', label: '↹', bubble: 'Tab', row: 2, rowY: 2.25, uStart: 0, uWidth: 1.5, accent: 'mod', vkCodes: [0x09] },
-  { id: 'q', label: 'Q', bubble: 'Q', row: 2, rowY: 2.25, uStart: 1.5, uWidth: 1, vkCodes: [0x51] },
-  { id: 'w', label: 'W', bubble: 'W', row: 2, rowY: 2.25, uStart: 2.5, uWidth: 1, accent: 'orange', vkCodes: [0x57] },
-  { id: 'e', label: 'E', bubble: 'E', row: 2, rowY: 2.25, uStart: 3.5, uWidth: 1, vkCodes: [0x45] },
-  { id: 'r', label: 'R', bubble: 'R', row: 2, rowY: 2.25, uStart: 4.5, uWidth: 1, vkCodes: [0x52] },
-  { id: 't', label: 'T', bubble: 'T', row: 2, rowY: 2.25, uStart: 5.5, uWidth: 1, vkCodes: [0x54] },
-  { id: 'y', label: 'Y', bubble: 'Y', row: 2, rowY: 2.25, uStart: 6.5, uWidth: 1, vkCodes: [0x59] },
-  { id: 'u', label: 'U', bubble: 'U', row: 2, rowY: 2.25, uStart: 7.5, uWidth: 1, vkCodes: [0x55] },
-  { id: 'i', label: 'I', bubble: 'I', row: 2, rowY: 2.25, uStart: 8.5, uWidth: 1, vkCodes: [0x49] },
-  { id: 'o', label: 'O', bubble: 'O', row: 2, rowY: 2.25, uStart: 9.5, uWidth: 1, vkCodes: [0x4f] },
-  { id: 'p', label: 'P', bubble: 'P', row: 2, rowY: 2.25, uStart: 10.5, uWidth: 1, vkCodes: [0x50] },
-  { id: 'lb', label: '[', bubble: '[', row: 2, rowY: 2.25, uStart: 11.5, uWidth: 1, vkCodes: [0xdb] },
-  { id: 'rb', label: ']', bubble: ']', row: 2, rowY: 2.25, uStart: 12.5, uWidth: 1, vkCodes: [0xdd] },
-  { id: 'bslash', label: '\\', bubble: '\\', row: 2, rowY: 2.25, uStart: 13.5, uWidth: 1.5, accent: 'mod', vkCodes: [0xdc] },
+  { id: 'q', label: 'Q', bubble: 'Q', labelTh: 'ๆ', bubbleTh: 'ๆ', row: 2, rowY: 2.25, uStart: 1.5, uWidth: 1, vkCodes: [0x51] },
+  { id: 'w', label: 'W', bubble: 'W', labelTh: 'ำ', bubbleTh: 'ำ', row: 2, rowY: 2.25, uStart: 2.5, uWidth: 1, accent: 'orange', vkCodes: [0x57] },
+  { id: 'e', label: 'E', bubble: 'E', labelTh: 'พ', bubbleTh: 'พ', row: 2, rowY: 2.25, uStart: 3.5, uWidth: 1, vkCodes: [0x45] },
+  { id: 'r', label: 'R', bubble: 'R', labelTh: 'น', bubbleTh: 'น', row: 2, rowY: 2.25, uStart: 4.5, uWidth: 1, vkCodes: [0x52] },
+  { id: 't', label: 'T', bubble: 'T', labelTh: 'ะ', bubbleTh: 'ะ', row: 2, rowY: 2.25, uStart: 5.5, uWidth: 1, vkCodes: [0x54] },
+  { id: 'y', label: 'Y', bubble: 'Y', labelTh: 'ั', bubbleTh: 'ั', row: 2, rowY: 2.25, uStart: 6.5, uWidth: 1, vkCodes: [0x59] },
+  { id: 'u', label: 'U', bubble: 'U', labelTh: 'ี', bubbleTh: 'ี', row: 2, rowY: 2.25, uStart: 7.5, uWidth: 1, vkCodes: [0x55] },
+  { id: 'i', label: 'I', bubble: 'I', labelTh: 'ร', bubbleTh: 'ร', row: 2, rowY: 2.25, uStart: 8.5, uWidth: 1, vkCodes: [0x49] },
+  { id: 'o', label: 'O', bubble: 'O', labelTh: 'น', bubbleTh: 'น', row: 2, rowY: 2.25, uStart: 9.5, uWidth: 1, vkCodes: [0x4f] },
+  { id: 'p', label: 'P', bubble: 'P', labelTh: 'ย', bubbleTh: 'ย', row: 2, rowY: 2.25, uStart: 10.5, uWidth: 1, vkCodes: [0x50] },
+  { id: 'lb', label: '[', bubble: '[', labelTh: 'บ', bubbleTh: 'บ', row: 2, rowY: 2.25, uStart: 11.5, uWidth: 1, vkCodes: [0xdb] },
+  { id: 'rb', label: ']', bubble: ']', labelTh: 'ล', bubbleTh: 'ล', row: 2, rowY: 2.25, uStart: 12.5, uWidth: 1, vkCodes: [0xdd] },
+  { id: 'bslash', label: '\\', bubble: '\\', labelTh: 'ฃ', bubbleTh: 'ฃ', row: 2, rowY: 2.25, uStart: 13.5, uWidth: 1.5, accent: 'mod', vkCodes: [0xdc] },
   { id: 'np_7', label: '7', bubble: 'Num7', row: 2, rowY: 2.25, uStart: NUM98_X, uWidth: 1, vkCodes: [0x67, 0x24] },
   { id: 'np_8', label: '8', bubble: 'Num8', row: 2, rowY: 2.25, uStart: NUM98_X + 1, uWidth: 1, vkCodes: [0x68] },
   { id: 'np_9', label: '9', bubble: 'Num9', row: 2, rowY: 2.25, uStart: NUM98_X + 2, uWidth: 1, vkCodes: [0x69] },
@@ -357,17 +360,17 @@ export const KEYBOARD_KEYS_98: KeySpec[] = [
 
   // Row 3 (rowY=3.25): Caps A..L ; ' Enter | 4 5 6 (16 keys)
   { id: 'caps', label: '⇪', bubble: 'Caps', row: 3, rowY: 3.25, uStart: 0, uWidth: 1.75, accent: 'mod', vkCodes: [0x14] },
-  { id: 'a', label: 'A', bubble: 'A', row: 3, rowY: 3.25, uStart: 1.75, uWidth: 1, accent: 'orange', vkCodes: [0x41] },
-  { id: 's', label: 'S', bubble: 'S', row: 3, rowY: 3.25, uStart: 2.75, uWidth: 1, accent: 'orange', vkCodes: [0x53] },
-  { id: 'd', label: 'D', bubble: 'D', row: 3, rowY: 3.25, uStart: 3.75, uWidth: 1, accent: 'orange', vkCodes: [0x44] },
-  { id: 'f', label: 'F', bubble: 'F', row: 3, rowY: 3.25, uStart: 4.75, uWidth: 1, vkCodes: [0x46] },
-  { id: 'g', label: 'G', bubble: 'G', row: 3, rowY: 3.25, uStart: 5.75, uWidth: 1, vkCodes: [0x47] },
-  { id: 'h', label: 'H', bubble: 'H', row: 3, rowY: 3.25, uStart: 6.75, uWidth: 1, vkCodes: [0x48] },
-  { id: 'j', label: 'J', bubble: 'J', row: 3, rowY: 3.25, uStart: 7.75, uWidth: 1, vkCodes: [0x4a] },
-  { id: 'k', label: 'K', bubble: 'K', row: 3, rowY: 3.25, uStart: 8.75, uWidth: 1, vkCodes: [0x4b] },
-  { id: 'l', label: 'L', bubble: 'L', row: 3, rowY: 3.25, uStart: 9.75, uWidth: 1, vkCodes: [0x4c] },
-  { id: 'semi', label: ';', bubble: ';', row: 3, rowY: 3.25, uStart: 10.75, uWidth: 1, vkCodes: [0xba] },
-  { id: 'quote', label: "'", bubble: "'", row: 3, rowY: 3.25, uStart: 11.75, uWidth: 1, vkCodes: [0xde] },
+  { id: 'a', label: 'A', bubble: 'A', labelTh: 'ฟ', bubbleTh: 'ฟ', row: 3, rowY: 3.25, uStart: 1.75, uWidth: 1, accent: 'orange', vkCodes: [0x41] },
+  { id: 's', label: 'S', bubble: 'S', labelTh: 'ห', bubbleTh: 'ห', row: 3, rowY: 3.25, uStart: 2.75, uWidth: 1, accent: 'orange', vkCodes: [0x53] },
+  { id: 'd', label: 'D', bubble: 'D', labelTh: 'ก', bubbleTh: 'ก', row: 3, rowY: 3.25, uStart: 3.75, uWidth: 1, accent: 'orange', vkCodes: [0x44] },
+  { id: 'f', label: 'F', bubble: 'F', labelTh: 'ด', bubbleTh: 'ด', row: 3, rowY: 3.25, uStart: 4.75, uWidth: 1, vkCodes: [0x46] },
+  { id: 'g', label: 'G', bubble: 'G', labelTh: 'เ', bubbleTh: 'เ', row: 3, rowY: 3.25, uStart: 5.75, uWidth: 1, vkCodes: [0x47] },
+  { id: 'h', label: 'H', bubble: 'H', labelTh: '้', bubbleTh: '้', row: 3, rowY: 3.25, uStart: 6.75, uWidth: 1, vkCodes: [0x48] },
+  { id: 'j', label: 'J', bubble: 'J', labelTh: '่', bubbleTh: '่', row: 3, rowY: 3.25, uStart: 7.75, uWidth: 1, vkCodes: [0x4a] },
+  { id: 'k', label: 'K', bubble: 'K', labelTh: 'า', bubbleTh: 'า', row: 3, rowY: 3.25, uStart: 8.75, uWidth: 1, vkCodes: [0x4b] },
+  { id: 'l', label: 'L', bubble: 'L', labelTh: 'ส', bubbleTh: 'ส', row: 3, rowY: 3.25, uStart: 9.75, uWidth: 1, vkCodes: [0x4c] },
+  { id: 'semi', label: ';', bubble: ';', labelTh: 'ว', bubbleTh: 'ว', row: 3, rowY: 3.25, uStart: 10.75, uWidth: 1, vkCodes: [0xba] },
+  { id: 'quote', label: "'", bubble: "'", labelTh: 'ง', bubbleTh: 'ง', row: 3, rowY: 3.25, uStart: 11.75, uWidth: 1, vkCodes: [0xde] },
   { id: 'enter', label: '↵', bubble: '↵', row: 3, rowY: 3.25, uStart: 12.75, uWidth: 2.25, accent: 'orange', vkCodes: [0x0d] },
   { id: 'np_4', label: '4', bubble: 'Num4', row: 3, rowY: 3.25, uStart: NUM98_X, uWidth: 1, vkCodes: [0x64] },
   { id: 'np_5', label: '5', bubble: 'Num5', row: 3, rowY: 3.25, uStart: NUM98_X + 1, uWidth: 1, vkCodes: [0x65] },
@@ -375,16 +378,16 @@ export const KEYBOARD_KEYS_98: KeySpec[] = [
 
   // Row 4 (rowY=4.25): LShift Z..M , . / RShift(1.75U orange) | Up | 1 2 3 NumEnter(2U tall, orange) (17 keys)
   { id: 'lshift', label: '⇧', bubble: '⇧', row: 4, rowY: 4.25, uStart: 0, uWidth: 2.25, accent: 'mod', vkCodes: [0xa0, 0x10] },
-  { id: 'z', label: 'Z', bubble: 'Z', row: 4, rowY: 4.25, uStart: 2.25, uWidth: 1, vkCodes: [0x5a] },
-  { id: 'x', label: 'X', bubble: 'X', row: 4, rowY: 4.25, uStart: 3.25, uWidth: 1, vkCodes: [0x58] },
-  { id: 'c', label: 'C', bubble: 'C', row: 4, rowY: 4.25, uStart: 4.25, uWidth: 1, vkCodes: [0x43] },
-  { id: 'v', label: 'V', bubble: 'V', row: 4, rowY: 4.25, uStart: 5.25, uWidth: 1, vkCodes: [0x56] },
-  { id: 'b', label: 'B', bubble: 'B', row: 4, rowY: 4.25, uStart: 6.25, uWidth: 1, vkCodes: [0x42] },
-  { id: 'n', label: 'N', bubble: 'N', row: 4, rowY: 4.25, uStart: 7.25, uWidth: 1, vkCodes: [0x4e] },
-  { id: 'm', label: 'M', bubble: 'M', row: 4, rowY: 4.25, uStart: 8.25, uWidth: 1, vkCodes: [0x4d] },
-  { id: 'comma', label: ',', bubble: ',', row: 4, rowY: 4.25, uStart: 9.25, uWidth: 1, vkCodes: [0xbc] },
-  { id: 'dot', label: '.', bubble: '.', row: 4, rowY: 4.25, uStart: 10.25, uWidth: 1, vkCodes: [0xbe] },
-  { id: 'slash', label: '/', bubble: '/', row: 4, rowY: 4.25, uStart: 11.25, uWidth: 1, vkCodes: [0xbf] },
+  { id: 'z', label: 'Z', bubble: 'Z', labelTh: 'ผ', bubbleTh: 'ผ', row: 4, rowY: 4.25, uStart: 2.25, uWidth: 1, vkCodes: [0x5a] },
+  { id: 'x', label: 'X', bubble: 'X', labelTh: 'ป', bubbleTh: 'ป', row: 4, rowY: 4.25, uStart: 3.25, uWidth: 1, vkCodes: [0x58] },
+  { id: 'c', label: 'C', bubble: 'C', labelTh: 'แ', bubbleTh: 'แ', row: 4, rowY: 4.25, uStart: 4.25, uWidth: 1, vkCodes: [0x43] },
+  { id: 'v', label: 'V', bubble: 'V', labelTh: 'อ', bubbleTh: 'อ', row: 4, rowY: 4.25, uStart: 5.25, uWidth: 1, vkCodes: [0x56] },
+  { id: 'b', label: 'B', bubble: 'B', labelTh: 'ิ', bubbleTh: 'ิ', row: 4, rowY: 4.25, uStart: 6.25, uWidth: 1, vkCodes: [0x42] },
+  { id: 'n', label: 'N', bubble: 'N', labelTh: 'ื', bubbleTh: 'ื', row: 4, rowY: 4.25, uStart: 7.25, uWidth: 1, vkCodes: [0x4e] },
+  { id: 'm', label: 'M', bubble: 'M', labelTh: 'ท', bubbleTh: 'ท', row: 4, rowY: 4.25, uStart: 8.25, uWidth: 1, vkCodes: [0x4d] },
+  { id: 'comma', label: ',', bubble: ',', labelTh: 'ม', bubbleTh: 'ม', row: 4, rowY: 4.25, uStart: 9.25, uWidth: 1, vkCodes: [0xbc] },
+  { id: 'dot', label: '.', bubble: '.', labelTh: 'ใ', bubbleTh: 'ใ', row: 4, rowY: 4.25, uStart: 10.25, uWidth: 1, vkCodes: [0xbe] },
+  { id: 'slash', label: '/', bubble: '/', labelTh: 'ฝ', bubbleTh: 'ฝ', row: 4, rowY: 4.25, uStart: 11.25, uWidth: 1, vkCodes: [0xbf] },
   { id: 'rshift', label: '⇧', bubble: '⇧', row: 4, rowY: 4.25, uStart: 12.25, uWidth: 1.75, accent: 'mod', vkCodes: [0xa1] },
   { id: 'up', label: '↑', bubble: '↑', row: 4, rowY: 4.25, uStart: 14.25, uWidth: 1, accent: 'mod', vkCodes: [0x26] },
   { id: 'np_1', label: '1', bubble: 'Num1', row: 4, rowY: 4.25, uStart: NUM98_X, uWidth: 1, vkCodes: [0x61, 0x23] },
@@ -454,8 +457,8 @@ export function resolveKeyByVk(vk: number, layoutId: KeyboardLayoutId = '65'): K
   return null;
 }
 
-export function formatBubbleForVk(vk: number, fallbackSpec: KeySpec | null): string {
-  if (fallbackSpec?.bubble) return fallbackSpec.bubble;
+export function formatBubbleForVk(vk: number, fallbackSpec: KeySpec | null, lang: KeyboardLang = 'en'): string {
+  if (fallbackSpec?.bubble) return getKeyBubble(fallbackSpec, lang);
   if (vk >= 0x70 && vk <= 0x7b) {
     return `F${vk - 0x6f}`;
   }
@@ -467,4 +470,14 @@ export function formatBubbleForVk(vk: number, fallbackSpec: KeySpec | null): str
   if (vk === 0x21) return 'PgUp';
   if (vk === 0x22) return 'PgDn';
   return '';
+}
+
+export function getKeyLabel(spec: KeySpec, lang: KeyboardLang = 'en'): string {
+  if (lang === 'th' && spec.labelTh) return spec.labelTh;
+  return spec.label;
+}
+
+export function getKeyBubble(spec: KeySpec, lang: KeyboardLang = 'en'): string {
+  if (lang === 'th' && spec.bubbleTh) return spec.bubbleTh;
+  return spec.bubble;
 }

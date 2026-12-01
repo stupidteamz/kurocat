@@ -13,7 +13,7 @@ import {
   type NameTagMaterial,
 } from './catNameTag';
 import type { TreatFlavor } from './treatTypes';
-import { isKeyboardLayoutId, normalizeKeyboardLayout, type KeyboardLayoutId } from './keyboardLayout';
+import { isKeyboardLayoutId, normalizeKeyboardLayout, type KeyboardLayoutId, type KeyboardLang } from './keyboardLayout';
 import {
   applyDomTranslations,
   isMacPlatform,
@@ -51,6 +51,7 @@ interface AppSettings {
   mcpEnabled: boolean;
   mcpPort: number;
   keyboardLayout: KeyboardLayoutId;
+  keyboardLang?: KeyboardLang;
   trackpadEnabled?: boolean;
   whiteKeyboard?: boolean;
   keyboardOrientation: KeyboardOrientation;
@@ -197,6 +198,7 @@ let settings: AppSettings = {
   mcpEnabled: true,
   mcpPort: 27420,
   keyboardLayout: isMacPlatform() ? 'macbook' : '65',
+  keyboardLang: 'en',
   trackpadEnabled: false,
   whiteKeyboard: false,
   keyboardOrientation: 'cat',
@@ -828,6 +830,7 @@ function syncUI(): void {
   }
 
   const kbLayout: KeyboardLayoutId = normalizeKeyboardLayout(settings.keyboardLayout);
+  const kbLang: KeyboardLang = settings.keyboardLang === 'th' ? 'th' : 'en';
   const kbOrient: KeyboardOrientation = settings.keyboardOrientation === 'viewer' ? 'viewer' : 'cat';
   syncDeskOptions(settings, isMacPlatform(), padUnavailable);
   document.querySelectorAll<HTMLButtonElement>('[data-kblayout]').forEach((btn) => {
@@ -835,6 +838,9 @@ function syncUI(): void {
   });
   document.querySelectorAll<HTMLButtonElement>('[data-kborient]').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.kborient === kbOrient);
+  });
+  document.querySelectorAll<HTMLButtonElement>('[data-kblang]').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.kblang === kbLang);
   });
 
   const fpsCap = settings.fpsCap === 30 ? '30' : '0';
@@ -1219,7 +1225,7 @@ async function bootstrap(): Promise<void> {
     }
 
     const target = (e.target as HTMLElement).closest<HTMLElement>(
-      '[data-action], [data-emotion], [data-treatflavor], [data-breed], [data-rendermode], [data-collar], [data-tagmat], [data-headphonemode], [data-tabletmode], [data-gamepadmode], [data-eyegazemode], [data-kblayout], [data-kborient], [data-pointer], [data-finish], [data-tailmode], [data-fpscap], [data-livechroma]',
+      '[data-action], [data-emotion], [data-treatflavor], [data-breed], [data-rendermode], [data-collar], [data-tagmat], [data-headphonemode], [data-tabletmode], [data-gamepadmode], [data-eyegazemode], [data-kblayout], [data-kborient], [data-kblang], [data-pointer], [data-finish], [data-tailmode], [data-fpscap], [data-livechroma]',
     );
     if (!target) return;
 
@@ -1339,6 +1345,12 @@ async function bootstrap(): Promise<void> {
       const kbOrientAttr = target.dataset.kborient;
       if (kbOrientAttr === 'cat' || kbOrientAttr === 'viewer') {
         void applySettingsPatch({ keyboardOrientation: kbOrientAttr });
+        return;
+      }
+
+      const kbLangAttr = target.dataset.kblang;
+      if (kbLangAttr === 'en' || kbLangAttr === 'th') {
+        void applySettingsPatch({ keyboardLang: kbLangAttr });
         return;
       }
 
