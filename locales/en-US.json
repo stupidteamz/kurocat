@@ -187,7 +187,10 @@
     "display_short": "Display",
     "display_free": "Free Placement",
     "display_primary": "Primary",
-    "display_nth": "Display {n}"
+    "display_nth": "Display {n}",
+    "kb_lang_short": "Keyboard language",
+    "kb_lang_en": "EN",
+    "kb_lang_th": "ไทย"
   },
   "privacy": {
     "keys_hidden": "🔒 Password entry · keys hidden",

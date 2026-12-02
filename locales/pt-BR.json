@@ -187,7 +187,10 @@
     "display_short": "Monitor",
     "display_free": "Posição livre",
     "display_primary": "Principal",
-    "display_nth": "Monitor {n}"
+    "display_nth": "Monitor {n}",
+    "kb_lang_short": "Idioma do teclado",
+    "kb_lang_en": "EN",
+    "kb_lang_th": "ไทย"
   },
   "privacy": {
     "keys_hidden": "🔒 Senha · teclas ocultas",

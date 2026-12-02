@@ -187,7 +187,10 @@
     "display_short": "显示屏幕",
     "display_free": "自由摆放",
     "display_primary": "主显示器",
-    "display_nth": "显示器 {n}"
+    "display_nth": "显示器 {n}",
+    "kb_lang_short": "键盘语言",
+    "kb_lang_en": "EN",
+    "kb_lang_th": "ไทย"
   },
   "privacy": {
     "keys_hidden": "🔒 密码输入中 · 已隐藏按键",

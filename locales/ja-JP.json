@@ -187,7 +187,10 @@
     "display_short": "ディスプレイ",
     "display_free": "自由配置",
     "display_primary": "メイン",
-    "display_nth": "ディスプレイ {n}"
+    "display_nth": "ディスプレイ {n}",
+    "kb_lang_short": "キーボード言語",
+    "kb_lang_en": "EN",
+    "kb_lang_th": "ไทย"
   },
   "privacy": {
     "keys_hidden": "🔒 パスワード入力中 · キー非表示",

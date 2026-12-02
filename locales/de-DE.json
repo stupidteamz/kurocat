@@ -187,7 +187,10 @@
     "display_short": "Bildschirm",
     "display_free": "Freie Position",
     "display_primary": "Hauptbildschirm",
-    "display_nth": "Bildschirm {n}"
+    "display_nth": "Bildschirm {n}",
+    "kb_lang_short": "Tastatursprache",
+    "kb_lang_en": "EN",
+    "kb_lang_th": "ไทย"
   },
   "privacy": {
     "keys_hidden": "🔒 Passwort · Tasten verborgen",
